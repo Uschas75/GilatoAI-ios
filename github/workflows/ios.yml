@@ -1,0 +1,38 @@
+name: iOS Simulator Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build-ios-simulator:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build GilatoAI for iOS Simulator
+        run: |
+          xcodebuild \
+            -project ios/GilatoAI.xcodeproj \
+            -scheme GilatoAI \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package simulator app
+        run: |
+          cd build/DerivedData/Build/Products/Debug-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent GilatoAI.app "$GITHUB_WORKSPACE/build/GilatoAI-iOS-Simulator.zip"
+
+      - name: Upload simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GilatoAI-iOS-Simulator
+          path: build/GilatoAI-iOS-Simulator.zip
