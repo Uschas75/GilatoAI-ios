@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "ios/**"
+      - "GilatoAI/ios/**"
       - ".github/workflows/ios.yml"
 
 jobs:
@@ -15,10 +15,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build GilatoAI for iOS Simulator
+      - name: Check project location
+        run: |
+          ls -la
+          ls -la GilatoAI/ios
+          test -d GilatoAI/ios/GilatoAI.xcodeproj
+
+      - name: Build GilatoAI
         run: |
           xcodebuild \
-            -project ios/GilatoAI.xcodeproj \
+            -project GilatoAI/ios/GilatoAI.xcodeproj \
             -scheme GilatoAI \
             -sdk iphonesimulator \
             -configuration Debug \
