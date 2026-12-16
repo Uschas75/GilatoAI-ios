@@ -27,7 +27,9 @@ class SettingsBridge(context: Context) {
     @JavascriptInterface
     fun get(key: String): String? {
         if (key != "gilato_backend" &&
-            key != "gilato_access") return null
+            key != "gilato_access" &&
+            key != "gilato_profile_v1" &&
+            key != "gilato_learning_v1") return null
 
         return preferences.getString(key, null)
     }
@@ -35,7 +37,9 @@ class SettingsBridge(context: Context) {
     @JavascriptInterface
     fun set(key: String, value: String): Boolean {
         if (key != "gilato_backend" &&
-            key != "gilato_access") return false
+            key != "gilato_access" &&
+            key != "gilato_profile_v1" &&
+            key != "gilato_learning_v1") return false
 
         return preferences.edit()
             .putString(key, value)
