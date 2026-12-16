@@ -33,3 +33,7 @@ A real iPhone installation or TestFlight release requires Apple code signing: an
 ## Bundle identifier
 
 Current placeholder: `com.gilatoai.ios`. Change it before signing if you want to use a different App ID.
+
+## Build configuration update
+
+The GitHub Actions workflow now installs XcodeGen and generates a standard Xcode project from `project.yml` before building. This avoids relying on the hand-authored project file and uploads diagnostic logs if a build fails.
